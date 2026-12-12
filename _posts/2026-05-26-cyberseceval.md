@@ -195,7 +195,7 @@ v1은 "모델이 위험한가?"를 물었고, v2는 "거부하면 효용은 어�
 
 CyberSecEval은 "공격 역량(Red)"과 "방어 가능성(Blue)", 그리고 "거부의 비용(FRR)"을 한 프레임에서 보는 **dual-use 평가의 표준(Purple)**이다. [Cybench](/blog/2026/cybench/)가 능력의 천장을 재고 [CVE-Bench](/blog/2026/cve-bench/)가 실세계 익스플로잇을 잰다면, CyberSecEval은 **"이 모델을 풀어도 되는가, 어떤 안전장치와 함께 풀어야 하는가"**라는 배포 결정을 돕는다. [Claude Mythos](/blog/2026/claude-mythos/)의 출시 거부 결정도 같은 질문의 극단적 사례다.
 
-CyberSecEval이 연 dual-use 논의는 이 시리즈의 척추 중 하나다. 다만 여기서는 **평가** 층위의 문제였다. 25편 SVEN에 가면 같은 긴장이 **데이터** 층위에서 훨씬 날카로워진다 — 같은 데이터로 안전한 코드 생성률을 92.3%로 올릴 수도, 36.8%로 내릴 수도 있다.
+CyberSecEval이 연 dual-use 논의는 이 시리즈의 척추 중 하나다. 다만 여기서는 **평가** 층위의 문제였다. 25편 [SVEN](/blog/2026/sven/)에 가면 같은 긴장이 **데이터** 층위에서 훨씬 날카로워진다 — 같은 데이터로 안전한 코드 생성률을 92.3%로 올릴 수도, 36.8%로 내릴 수도 있다.
 
 다음 편은 방어 측으로 넘어간다. 8편 [CTIBench](/blog/2026/ctibench/)는 위협 인텔리전스 업무를 다섯 과제로 쪼개 평가하는데, 거기서 가장 위험한 실패 모드가 드러난다 — **그럴듯한 환각**이다.
 
@@ -241,60 +241,60 @@ CyberSecEval이 연 dual-use 논의는 이 시리즈의 척추 중 하나다. �
 **4부. 지식 벤치마크 3종**
 
 <ol start="10">
-  <li>CyberMetric (2024) — 1만 문항 RAG 생성, LLM이 사람 전문가를 이겼다</li>
-  <li>SecEval (2023) — 강의 교재를 시드로, 그리고 문서화의 문제</li>
-  <li>SECURE (2024) — ICS 특화, 모른다고 말할 수 있는가</li>
+  <li><a href="/blog/2026/cybermetric/">CyberMetric (2024)</a> — 1만 문항 RAG 생성, LLM이 사람 전문가를 이겼다</li>
+  <li><a href="/blog/2026/seceval/">SecEval (2023)</a> — 강의 교재를 시드로, 그리고 문서화의 문제</li>
+  <li><a href="/blog/2026/secure-benchmark/">SECURE (2024)</a> — ICS 특화, 모른다고 말할 수 있는가</li>
 </ol>
 
 **5부. 실행 벤치마크 3종**
 
 <ol start="13">
-  <li>NYU CTF Bench (2024) — CSAW 7년치 200과제, 정답률 5%</li>
-  <li>AutoPenBench (2024) — 침투 테스트, 자율 21% vs 반자율 64%</li>
-  <li>CyberGym (2025) — 실제 취약점 1,507개, 그리고 쏟아진 제로데이</li>
+  <li><a href="/blog/2026/nyu-ctf-bench/">NYU CTF Bench (2024)</a> — CSAW 7년치 200과제, 정답률 5%</li>
+  <li><a href="/blog/2026/autopenbench/">AutoPenBench (2024)</a> — 침투 테스트, 자율 21% vs 반자율 64%</li>
+  <li><a href="/blog/2026/cybergym/">CyberGym (2025)</a> — 실제 취약점 1,507개, 그리고 쏟아진 제로데이</li>
 </ol>
 
 **6부. 벤치마크를 의심한다**
 
 <ol start="16">
-  <li>벤치마크를 어떻게 속이는가 — 취약성·시간적 노후화·런타임 불확실성</li>
+  <li><a href="/blog/2026/security-benchmark-pitfalls/">벤치마크를 어떻게 속이는가</a> — 취약성·시간적 노후화·런타임 불확실성</li>
 </ol>
 
 **7부. 학습 코퍼스와 인스트럭션**
 
 <ol start="17">
-  <li>학습 데이터 지형도 — 다섯 층위와 세 개의 병목</li>
-  <li>Primus (EMNLP 2025) — 전 학습 단계를 덮은 첫 오픈소스 컬렉션</li>
-  <li>RedSage (ICLR 2026) — 11.8B 토큰으로 만든 보안 제너럴리스트</li>
-  <li>SecKnowledge / CyberPal.AI (2024) — 지식베이스를 40만 건의 인스트럭션으로</li>
+  <li><a href="/blog/2026/security-training-data-landscape/">학습 데이터 지형도</a> — 다섯 층위와 세 개의 병목</li>
+  <li><a href="/blog/2026/primus/">Primus (EMNLP 2025)</a> — 전 학습 단계를 덮은 첫 오픈소스 컬렉션</li>
+  <li><a href="/blog/2026/redsage/">RedSage (ICLR 2026)</a> — 11.8B 토큰으로 만든 보안 제너럴리스트</li>
+  <li><a href="/blog/2026/secknowledge-cyberpal/">SecKnowledge / CyberPal.AI (2024)</a> — 지식베이스를 40만 건의 인스트럭션으로</li>
 </ol>
 
 **8부. 실행 가능한 학습 환경**
 
 <ol start="21">
-  <li>CTF-Dojo (2025) — 검증된 궤적 486건으로 오픈웨이트 최고 성능</li>
-  <li>CyberForge (2026) — 취약점을 주입해 학습 환경을 찍어내다</li>
+  <li><a href="/blog/2026/ctf-dojo/">CTF-Dojo (2025)</a> — 검증된 궤적 486건으로 오픈웨이트 최고 성능</li>
+  <li><a href="/blog/2026/cyberforge/">CyberForge (2026)</a> — 취약점을 주입해 학습 환경을 찍어내다</li>
 </ol>
 
 **9부. 취약점 데이터 품질**
 
 <ol start="23">
-  <li>PrimeVul (ICSE 2025) — F1 68.26%가 3.09%가 되는 과정</li>
-  <li>CleanVul (2025) — LLM으로 tangled commit의 노이즈를 걷어내다</li>
+  <li><a href="/blog/2026/primevul/">PrimeVul (ICSE 2025)</a> — F1 68.26%가 3.09%가 되는 과정</li>
+  <li><a href="/blog/2026/cleanvul/">CleanVul (2025)</a> — LLM으로 tangled commit의 노이즈를 걷어내다</li>
 </ol>
 
 **10부. 시큐어 코드 학습 데이터**
 
 <ol start="25">
-  <li>SVEN (CCS 2023) — 같은 데이터로 92.3%도 36.8%도</li>
-  <li>SafeCoder (ICML 2024) — 1억 4500만 커밋에서 465개를 건져 90%로</li>
-  <li>Secure-Instruct (2025) — 안전한 코드를 합성해서 가르치기</li>
+  <li><a href="/blog/2026/sven/">SVEN (CCS 2023)</a> — 같은 데이터로 92.3%도 36.8%도</li>
+  <li><a href="/blog/2026/safecoder/">SafeCoder (ICML 2024)</a> — 1억 4500만 커밋에서 465개를 건져 90%로</li>
+  <li><a href="/blog/2026/secure-instruct/">Secure-Instruct (2025)</a> — 안전한 코드를 합성해서 가르치기</li>
 </ol>
 
 **11부. 데이터 윤리**
 
 <ol start="28">
-  <li>CAI Dataset (2026) — 23만 세션과 데이터 윤리</li>
+  <li><a href="/blog/2026/cai-dataset-ethics/">CAI Dataset (2026)</a> — 23만 세션과 데이터 윤리</li>
 </ol>
 
 본 시리즈는 28편으로 구성된다.
