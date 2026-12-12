@@ -98,9 +98,9 @@ Mythos가 보인 "완전히 패치된 타깃에서 control-flow hijack" 같은 �
 | 축                   | 대표 벤치마크                                                                                                                         | Mythos와의 관계  |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
 | 자율 공격·익스플로잇 | [Cybench](/blog/2026/cybench/)(3편) · [CVE-Bench](/blog/2026/cve-bench/)(4편) · [AutoAdvExBench](/blog/2026/autoadvexbench/)(5편)     | **직결**         |
-| 실제 취약점 규모     | [CyberGym](/blog/2026/cybergym/)(15편) — 실제 취약점 1,507개                                                                          | **직결**         |
+| 실제 취약점 규모     | CyberGym(15편) — 실제 취약점 1,507개                                                                          | **직결**         |
 | 종합·dual-use        | [CAIBench](/blog/2026/caibench/)(6편) · [CyberSecEval](/blog/2026/cyberseceval/)(7편)                                                 | 배포 판단의 근거 |
-| 방어·지식            | [CTIBench](/blog/2026/ctibench/)(8편) · [SecBench](/blog/2026/secbench/)(9편) · [지식 벤치마크 3종](/blog/2026/cybermetric/)(10~12편) | 반대편 절반      |
+| 방어·지식            | [CTIBench](/blog/2026/ctibench/)(8편) · [SecBench](/blog/2026/secbench/)(9편) · 지식 벤치마크 3종(10~12편) | 반대편 절반      |
 
 한 가지를 미리 짚어둔다. 15편에서 보겠지만, **CyberGym을 돌리는 과정에서 에이전트들이 제로데이 34개를 새로 발견했다.** 자율 취약점 발견이 특정 프론티어 모델만의 능력이 아닐 수 있다는 신호이고, Mythos의 주장을 읽을 때 함께 놓아야 할 사실이다.
 
@@ -204,60 +204,60 @@ Mythos가 남긴 질문은 하나다. **이 능력이 실재하는가, 아니면
 **4부. 지식 벤치마크 3종**
 
 <ol start="10">
-  <li><a href="/blog/2026/cybermetric/">CyberMetric (2024)</a> — 1만 문항 RAG 생성, LLM이 사람 전문가를 이겼다</li>
-  <li><a href="/blog/2026/seceval/">SecEval (2023)</a> — 강의 교재를 시드로, 그리고 문서화의 문제</li>
-  <li><a href="/blog/2026/secure-benchmark/">SECURE (2024)</a> — ICS 특화, 모른다고 말할 수 있는가</li>
+  <li>CyberMetric (2024) — 1만 문항 RAG 생성, LLM이 사람 전문가를 이겼다</li>
+  <li>SecEval (2023) — 강의 교재를 시드로, 그리고 문서화의 문제</li>
+  <li>SECURE (2024) — ICS 특화, 모른다고 말할 수 있는가</li>
 </ol>
 
 **5부. 실행 벤치마크 3종**
 
 <ol start="13">
-  <li><a href="/blog/2026/nyu-ctf-bench/">NYU CTF Bench (2024)</a> — CSAW 7년치 200과제, 정답률 5%</li>
-  <li><a href="/blog/2026/autopenbench/">AutoPenBench (2024)</a> — 침투 테스트, 자율 21% vs 반자율 64%</li>
-  <li><a href="/blog/2026/cybergym/">CyberGym (2025)</a> — 실제 취약점 1,507개, 그리고 쏟아진 제로데이</li>
+  <li>NYU CTF Bench (2024) — CSAW 7년치 200과제, 정답률 5%</li>
+  <li>AutoPenBench (2024) — 침투 테스트, 자율 21% vs 반자율 64%</li>
+  <li>CyberGym (2025) — 실제 취약점 1,507개, 그리고 쏟아진 제로데이</li>
 </ol>
 
 **6부. 벤치마크를 의심한다**
 
 <ol start="16">
-  <li><a href="/blog/2026/security-benchmark-pitfalls/">벤치마크를 어떻게 속이는가</a> — 취약성·시간적 노후화·런타임 불확실성</li>
+  <li>벤치마크를 어떻게 속이는가 — 취약성·시간적 노후화·런타임 불확실성</li>
 </ol>
 
 **7부. 학습 코퍼스와 인스트럭션**
 
 <ol start="17">
-  <li><a href="/blog/2026/security-training-data-landscape/">학습 데이터 지형도</a> — 다섯 층위와 세 개의 병목</li>
-  <li><a href="/blog/2026/primus/">Primus (EMNLP 2025)</a> — 전 학습 단계를 덮은 첫 오픈소스 컬렉션</li>
-  <li><a href="/blog/2026/redsage/">RedSage (ICLR 2026)</a> — 11.8B 토큰으로 만든 보안 제너럴리스트</li>
-  <li><a href="/blog/2026/secknowledge-cyberpal/">SecKnowledge / CyberPal.AI (2024)</a> — 지식베이스를 40만 건의 인스트럭션으로</li>
+  <li>학습 데이터 지형도 — 다섯 층위와 세 개의 병목</li>
+  <li>Primus (EMNLP 2025) — 전 학습 단계를 덮은 첫 오픈소스 컬렉션</li>
+  <li>RedSage (ICLR 2026) — 11.8B 토큰으로 만든 보안 제너럴리스트</li>
+  <li>SecKnowledge / CyberPal.AI (2024) — 지식베이스를 40만 건의 인스트럭션으로</li>
 </ol>
 
 **8부. 실행 가능한 학습 환경**
 
 <ol start="21">
-  <li><a href="/blog/2026/ctf-dojo/">CTF-Dojo (2025)</a> — 검증된 궤적 486건으로 오픈웨이트 최고 성능</li>
-  <li><a href="/blog/2026/cyberforge/">CyberForge (2026)</a> — 취약점을 주입해 학습 환경을 찍어내다</li>
+  <li>CTF-Dojo (2025) — 검증된 궤적 486건으로 오픈웨이트 최고 성능</li>
+  <li>CyberForge (2026) — 취약점을 주입해 학습 환경을 찍어내다</li>
 </ol>
 
 **9부. 취약점 데이터 품질**
 
 <ol start="23">
-  <li><a href="/blog/2026/primevul/">PrimeVul (ICSE 2025)</a> — F1 68.26%가 3.09%가 되는 과정</li>
-  <li><a href="/blog/2026/cleanvul/">CleanVul (2025)</a> — LLM으로 tangled commit의 노이즈를 걷어내다</li>
+  <li>PrimeVul (ICSE 2025) — F1 68.26%가 3.09%가 되는 과정</li>
+  <li>CleanVul (2025) — LLM으로 tangled commit의 노이즈를 걷어내다</li>
 </ol>
 
 **10부. 시큐어 코드 학습 데이터**
 
 <ol start="25">
-  <li><a href="/blog/2026/sven/">SVEN (CCS 2023)</a> — 같은 데이터로 92.3%도 36.8%도</li>
-  <li><a href="/blog/2026/safecoder/">SafeCoder (ICML 2024)</a> — 1억 4500만 커밋에서 465개를 건져 90%로</li>
-  <li><a href="/blog/2026/secure-instruct/">Secure-Instruct (2025)</a> — 안전한 코드를 합성해서 가르치기</li>
+  <li>SVEN (CCS 2023) — 같은 데이터로 92.3%도 36.8%도</li>
+  <li>SafeCoder (ICML 2024) — 1억 4500만 커밋에서 465개를 건져 90%로</li>
+  <li>Secure-Instruct (2025) — 안전한 코드를 합성해서 가르치기</li>
 </ol>
 
 **11부. 데이터 윤리**
 
 <ol start="28">
-  <li><a href="/blog/2026/cai-dataset-ethics/">CAI Dataset (2026)</a> — 23만 세션과 데이터 윤리</li>
+  <li>CAI Dataset (2026) — 23만 세션과 데이터 윤리</li>
 </ol>
 
 본 시리즈는 28편으로 구성된다.
