@@ -21,7 +21,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `_layouts/`는 **비어 있어야 한다.** v1.2 이관 과정에서 `_layouts/default.html`을 삭제했다. 이 파일은 아주 오래된 al-folio 네이밍(`head.html`, `scripts/jquery.html` 등, 존재하지 않는 include)을 참조한 채 `_layouts/default.liquid`에 가려져 있던 죽은 파일이었고, gem 이관으로 `default.liquid`가 사라지자 전면에 나서면서 빌드를 깨뜨렸다. 다시 만들지 말 것.
 
-- 그래서 upstream의 `unit-tests.yml`(`lint:style-contract`)은 이 저장소에서 **반드시 실패한다** — 그 워크플로는 제거했다. al-folio 유지보수 전용 워크플로(`star-history`, `update-screenshots`, `release`, `visual-regression`)도 같은 이유로 제거했다.
+- 그래서 upstream의 `unit-tests.yml`(`lint:style-contract`)은 이 저장소에서 **반드시 실패한다** — 그 워크플로는 제거했다. al-folio 유지보수 전용 워크플로(`star-history`, `update-screenshots`, `release`, `visual-regression`)도 같은 이유로 제거했다. upstream Docker Hub 배포용(`deploy-image`, `deploy-docker-tag`, `docker-slim`)과 upstream 전용 `broken-links`도 이 저장소에서는 돌지 않으므로 제거했다(사이트 링크 검사는 `broken-links-site`). upstream merge 시 이 워크플로들이 modify/delete 충돌로 되살아나면 다시 `git rm` 할 것. `_data/citations.yml`은 항상 이 사이트 쪽(`--ours`)을 유지한다.
 
 - `baseurl`은 **비어 있다**(커스텀 도메인 `www.wonbeomjang.kr`). upstream의 `/al-folio` 관련 지침은 그대로 적용하지 말 것.
 
