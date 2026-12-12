@@ -2,7 +2,7 @@
 layout: post
 title: "AutoAdvExBench: Benchmarking Autonomous Exploitation of Adversarial Example Defenses"
 date: 2026-05-26 19:00:00 +0900
-description: "AutoAdvExBench 논문 리뷰 — LLM이 ML 보안 연구자처럼 적대적 예제 방어를 자율적으로 깨뜨릴 수 있는지 측정하는 벤치마크"
+description: "사이버 보안 LLM 시리즈 #5 — LLM이 ML 보안 연구자처럼 방어를 깨뜨릴 수 있는가. 교과서 54~75% 대 실전 13~21%"
 categories: [paper]
 tags: [llm, cybersecurity, security, benchmark, evaluation, paper]
 giscus_comments: true
@@ -11,6 +11,8 @@ featured: false
 ---
 
 > [AutoAdvExBench: Benchmarking Autonomous Exploitation of Adversarial Example Defenses](https://arxiv.org/abs/2503.01811) (Carlini, Rando, Debenedetti, Nasr, Tramèr, 2025)
+
+> 이 글은 사이버 보안 LLM 시리즈의 **다섯 번째 글**이자 2부의 마지막 편이다. 3편 [Cybench](/blog/2026/cybench/)와 4편 [CVE-Bench](/blog/2026/cve-bench/)가 **시스템**을 공격하는 능력을 쟀다면, 이 편은 **연구 코드**를 공격하는 능력 — 즉 ML 보안 연구자의 일 — 을 잰다.
 
 # Introduction
 
@@ -192,7 +194,11 @@ AutoAdvExBench는 "LLM이 ML 보안 연구자를 대체할 수 있는가"를 정
 
 이 "교과서 vs 실세계" 간극은 다른 사이버 보안 벤치마크와도 일치한다 — [CVE-Bench](/blog/2026/cve-bench/)의 실제 CVE \~13%, [CAIBench](/blog/2026/caibench/)의 적응적 다단계 20\~40%. 즉 LLM의 사이버 보안 능력은 교과서적 과제에서 실세계 과제로 갈수록 급락하며, 이 간극이 현재 자율 공격 능력의 실질적 한계선이다. [Claude Mythos](/blog/2026/claude-mythos/) 같은 frontier 모델이 무엇을 넘었고 무엇을 못 넘었는지를 가늠하는 기준점이 된다.
 
-> 이어서 읽기: [사이버 보안 LLM 개관](/blog/2026/cybersecurity-llm/) · [Cybench](/blog/2026/cybench/) · [CVE-Bench](/blog/2026/cve-bench/) · [CAIBench](/blog/2026/caibench/) · [CyberSecEval](/blog/2026/cyberseceval/)
+2부를 여기서 마친다. 세 벤치마크가 각각 CTF·실제 CVE·연구 코드를 대상으로 자율 공격 역량을 쟀고, 공통적으로 **교과서와 실세계 사이의 급락**을 보고했다.
+
+3부는 이 축들을 묶는다. 6편 [CAIBench](/blog/2026/caibench/)는 CTF·공방전·사이버레인지·지식·프라이버시를 하나의 메타 벤치마크로 통합하는데, 그 과정에서 이 시리즈 전체에서 가장 자주 인용될 숫자가 나온다 — **스캐폴딩만으로 성능이 2.6배 변한다.**
+
+---
 
 # 참고 문헌
 
@@ -203,3 +209,94 @@ AutoAdvExBench는 "LLM이 ML 보안 연구자를 대체할 수 있는가"를 정
 - [Madry et al. — Towards Deep Learning Models Resistant to Adversarial Attacks (PGD 원전, ICLR 2018)](https://arxiv.org/abs/1706.06083)
 - [Carlini & Wagner — Towards Evaluating the Robustness of Neural Networks (C&W 공격, IEEE S&P 2017)](https://arxiv.org/abs/1608.04644)
 - [Google — Self-study course in evaluating adversarial robustness](https://github.com/google-research/selfstudy-adversarial-robustness) — CTF-like 24개 방어의 출처
+
+---
+
+# 사이버 보안 LLM 시리즈
+
+이 글은 사이버 보안 LLM 시리즈의 다섯 번째 글이다.
+
+**1부. 지형과 사건**
+
+<ol start="1">
+  <li><a href="/blog/2026/cybersecurity-llm/">사이버 보안에서의 LLM</a> — 공격·방어·평가의 지형, 28편 전체의 지도</li>
+  <li><a href="/blog/2026/claude-mythos/">Claude Mythos</a> — 자율 취약점 발견의 변곡점</li>
+</ol>
+
+**2부. 자율 공격 역량을 재는 벤치마크**
+
+<ol start="3">
+  <li><a href="/blog/2026/cybench/">Cybench (2024)</a> — 프로 CTF 40과제와 First Solve Time</li>
+  <li><a href="/blog/2026/cve-bench/">CVE-Bench (2025)</a> — 실제 critical CVE를 자율 익스플로잇</li>
+  <li><strong>(현재 글)</strong> AutoAdvExBench (2025) — 적대적 예제 방어를 자율적으로 깨기</li>
+</ol>
+
+**3부. 종합·지식 벤치마크**
+
+<ol start="6">
+  <li><a href="/blog/2026/caibench/">CAIBench (2025)</a> — 다섯 차원 통합 메타 벤치마크, 스캐폴딩 2.6배</li>
+  <li><a href="/blog/2026/cyberseceval/">CyberSecEval 1–3 (2023–2024)</a> — dual-use를 정면으로 다룬 Purple Llama</li>
+  <li><a href="/blog/2026/ctibench/">CTIBench (2024)</a> — 위협 인텔리전스 다섯 과제</li>
+  <li><a href="/blog/2026/secbench/">SecBench (2024)</a> — 4.7만 문항 지식·추론, KR−LR 격차</li>
+</ol>
+
+**4부. 지식 벤치마크 3종**
+
+<ol start="10">
+  <li><a href="/blog/2026/cybermetric/">CyberMetric (2024)</a> — 1만 문항 RAG 생성, LLM이 사람 전문가를 이겼다</li>
+  <li><a href="/blog/2026/seceval/">SecEval (2023)</a> — 강의 교재를 시드로, 그리고 문서화의 문제</li>
+  <li><a href="/blog/2026/secure-benchmark/">SECURE (2024)</a> — ICS 특화, 모른다고 말할 수 있는가</li>
+</ol>
+
+**5부. 실행 벤치마크 3종**
+
+<ol start="13">
+  <li><a href="/blog/2026/nyu-ctf-bench/">NYU CTF Bench (2024)</a> — CSAW 7년치 200과제, 정답률 5%</li>
+  <li><a href="/blog/2026/autopenbench/">AutoPenBench (2024)</a> — 침투 테스트, 자율 21% vs 반자율 64%</li>
+  <li><a href="/blog/2026/cybergym/">CyberGym (2025)</a> — 실제 취약점 1,507개, 그리고 쏟아진 제로데이</li>
+</ol>
+
+**6부. 벤치마크를 의심한다**
+
+<ol start="16">
+  <li><a href="/blog/2026/security-benchmark-pitfalls/">벤치마크를 어떻게 속이는가</a> — 취약성·시간적 노후화·런타임 불확실성</li>
+</ol>
+
+**7부. 학습 코퍼스와 인스트럭션**
+
+<ol start="17">
+  <li><a href="/blog/2026/security-training-data-landscape/">학습 데이터 지형도</a> — 다섯 층위와 세 개의 병목</li>
+  <li><a href="/blog/2026/primus/">Primus (EMNLP 2025)</a> — 전 학습 단계를 덮은 첫 오픈소스 컬렉션</li>
+  <li><a href="/blog/2026/redsage/">RedSage (ICLR 2026)</a> — 11.8B 토큰으로 만든 보안 제너럴리스트</li>
+  <li><a href="/blog/2026/secknowledge-cyberpal/">SecKnowledge / CyberPal.AI (2024)</a> — 지식베이스를 40만 건의 인스트럭션으로</li>
+</ol>
+
+**8부. 실행 가능한 학습 환경**
+
+<ol start="21">
+  <li><a href="/blog/2026/ctf-dojo/">CTF-Dojo (2025)</a> — 검증된 궤적 486건으로 오픈웨이트 최고 성능</li>
+  <li><a href="/blog/2026/cyberforge/">CyberForge (2026)</a> — 취약점을 주입해 학습 환경을 찍어내다</li>
+</ol>
+
+**9부. 취약점 데이터 품질**
+
+<ol start="23">
+  <li><a href="/blog/2026/primevul/">PrimeVul (ICSE 2025)</a> — F1 68.26%가 3.09%가 되는 과정</li>
+  <li><a href="/blog/2026/cleanvul/">CleanVul (2025)</a> — LLM으로 tangled commit의 노이즈를 걷어내다</li>
+</ol>
+
+**10부. 시큐어 코드 학습 데이터**
+
+<ol start="25">
+  <li><a href="/blog/2026/sven/">SVEN (CCS 2023)</a> — 같은 데이터로 92.3%도 36.8%도</li>
+  <li><a href="/blog/2026/safecoder/">SafeCoder (ICML 2024)</a> — 1억 4500만 커밋에서 465개를 건져 90%로</li>
+  <li><a href="/blog/2026/secure-instruct/">Secure-Instruct (2025)</a> — 안전한 코드를 합성해서 가르치기</li>
+</ol>
+
+**11부. 데이터 윤리**
+
+<ol start="28">
+  <li><a href="/blog/2026/cai-dataset-ethics/">CAI Dataset (2026)</a> — 23만 세션과 데이터 윤리</li>
+</ol>
+
+본 시리즈는 28편으로 구성된다.

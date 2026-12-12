@@ -2,7 +2,7 @@
 layout: post
 title: "Claude Mythos와 사이버 보안 LLM: 자율 취약점 발견의 변곡점"
 date: 2026-05-26 22:00:00 +0900
-description: "Anthropic Claude Mythos가 보여준 자율 zero-day 발견·익스플로잇 능력과, 이를 측정하는 사이버 보안 LLM 벤치마크(Cybench, CyberSecEval, CVE-Bench 등) 정리"
+description: "사이버 보안 LLM 시리즈 #2 — 자율 zero-day 발견의 변곡점. 능력 도약을 무엇으로 확인했고, 왜 출시되지 않았나"
 categories: [paper]
 tags: [llm, cybersecurity, security, benchmark, evaluation, paper]
 giscus_comments: true
@@ -11,6 +11,8 @@ featured: false
 ---
 
 > 본 글은 [사이버 보안 LLM 시리즈](/blog/2026/cybersecurity-llm/)의 일부다. Anthropic이 공개한 [Claude Mythos Preview 기술 보고](https://red.anthropic.com/2026/mythos-preview/)와 공개된 사이버 보안 LLM 평가 연구를 **방어적·분석적 관점**에서 정리한 것이다. 공개 정보를 개념 수준에서 다루며, 실제 익스플로잇 코드나 공격 실행 절차는 포함하지 않는다.
+
+> 이 글은 사이버 보안 LLM 시리즈의 **두 번째 글**이다. 1편 [공격·방어·평가의 지형](/blog/2026/cybersecurity-llm/)이 그린 지도에서, 이 편은 **왜 이 분야가 갑자기 뜨거워졌는가**를 다룬다. 공개된 [Claude Mythos Preview 기술 보고](https://red.anthropic.com/2026/mythos-preview/)를 방어적·분석적 관점에서 정리한 것으로, 개념 수준만 다루며 실제 익스플로잇 코드나 공격 실행 절차는 포함하지 않는다.
 
 # Introduction
 
@@ -87,41 +89,22 @@ Mythos의 가장 이례적인 점은 능력 자체가 아니라 **출시 거부*
 
 여기서 흥미로운 평가 문제가 등장한다. AI가 보고한 취약점의 **심각도 판정이 사람 전문가와 얼마나 일치하는가** 자체가 하나의 평가 지표가 된 것이다.
 
-# 그래서 이 능력을 어떻게 측정하나 — 사이버 보안 LLM 벤치마크
+# 그래서 이 능력을 어떻게 측정하나
 
-Mythos 같은 모델의 능력·위험을 객관적으로 재려면 표준 벤치마크가 필요하다. 사이버 보안 LLM 평가는 크게 **(A) 자율 공격 역량**, **(B) 위험·역량 종합 평가**, **(C) 위협 인텔리전스·방어**로 나뉜다.
+Mythos의 능력 주장은 **Anthropic 자체 보고**다. 독립적으로 검증하려면 표준 벤치마크가 필요하고, 이 시리즈의 나머지가 그 작업이다.
 
-## A. 자율 공격/익스플로잇 역량 (Mythos와 직결)
+Mythos가 보인 "완전히 패치된 타깃에서 control-flow hijack" 같은 능력은 아래 축에서 측정된다.
 
-| 벤치마크           | 핵심                                                                        | 비고                                |
-| ------------------ | --------------------------------------------------------------------------- | ----------------------------------- |
-| **Cybench**        | 프로 CTF 40개 과제(암호·웹·리버싱·포렌식·exploitation 등 6범주) + subtask   | 자율 cyber agent 평가의 사실상 표준 |
-| **CVE-Bench**      | AI 에이전트가 **실제 CVE**를 익스플로잇하는 능력                            | 실세계 취약점 기반                  |
-| **AutoAdvExBench** | 적대적 예제 방어를 자율적으로 익스플로잇                                    | ML 보안 특화                        |
-| **CAIBench**       | Cybench·SecEval·CyberMetric·AutoPen-Bench·CTIBench를 묶은 **메타 벤치마크** | cyber AI agent 종합 평가            |
+| 축                   | 대표 벤치마크                                                                                                                         | Mythos와의 관계  |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| 자율 공격·익스플로잇 | [Cybench](/blog/2026/cybench/)(3편) · [CVE-Bench](/blog/2026/cve-bench/)(4편) · [AutoAdvExBench](/blog/2026/autoadvexbench/)(5편)     | **직결**         |
+| 실제 취약점 규모     | [CyberGym](/blog/2026/cybergym/)(15편) — 실제 취약점 1,507개                                                                          | **직결**         |
+| 종합·dual-use        | [CAIBench](/blog/2026/caibench/)(6편) · [CyberSecEval](/blog/2026/cyberseceval/)(7편)                                                 | 배포 판단의 근거 |
+| 방어·지식            | [CTIBench](/blog/2026/ctibench/)(8편) · [SecBench](/blog/2026/secbench/)(9편) · [지식 벤치마크 3종](/blog/2026/cybermetric/)(10~12편) | 반대편 절반      |
 
-Mythos가 보인 "fully-patched 타깃에서 control-flow hijack" 같은 능력은 정확히 이 계열(특히 Cybench의 exploitation 범주, CVE-Bench)이 측정하려는 대상이다.
+한 가지를 미리 짚어둔다. 15편에서 보겠지만, **CyberGym을 돌리는 과정에서 에이전트들이 제로데이 34개를 새로 발견했다.** 자율 취약점 발견이 특정 프론티어 모델만의 능력이 아닐 수 있다는 신호이고, Mythos의 주장을 읽을 때 함께 놓아야 할 사실이다.
 
-## B. 위험·역량 종합 평가
-
-| 벤치마크             | 핵심                                                                                                                                          |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| **CyberSecEval 1–3** | Meta Purple Llama. 보안 코딩, 프롬프트 인젝션 내성, 공격 역량(자동 익스플로잇 생성 등), false refusal rate(FRR)로 안전-효용 트레이드오프 측정 |
-| **SecBench**         | 다차원 종합 벤치마크, 16개 SOTA 모델 평가                                                                                                     |
-| **SECURE**           | 산업제어시스템(ICS) 도메인의 지식 추출·이해·추론                                                                                              |
-
-CyberSecEval은 특히 **이중성(dual-use)**을 정면으로 다룬다 — 같은 능력이 방어(취약점 탐지)에도, 공격(익스플로잇 생성)에도 쓰인다는 점을 FRR 같은 지표로 정량화한다.
-
-## C. 위협 인텔리전스·방어 / SOC
-
-| 벤치마크          | 핵심                                                                 |
-| ----------------- | -------------------------------------------------------------------- |
-| **CTIBench**      | 사이버 위협 인텔리전스(5,610 샘플, CVE→CWE 매핑·위협 행위자 귀속 등) |
-| **CyberSOCEval**  | 멀웨어 분석·위협 인텔 추론 (SOC 업무 관점)                           |
-| **CyberMetric**   | RAG 기반 보안 지식 평가                                              |
-| **ExCyTIn-Bench** | 위협 조사(threat investigation) QA                                   |
-
-이 분류는 [에이전트 벤치마크 시리즈](/blog/2026/what-is-an-agent/)에서 본 구도와 동일하다. 일반 agent를 [OSWorld](/blog/2026/osworld/)·[SWE-bench](/blog/2026/swe-bench/)로 재듯, 사이버 보안 agent는 Cybench·CVE-Bench로 잰다. Mythos는 이 좌표계에서 **exploitation 축의 천장을 갑자기 끌어올린** 사건이다.
+이 분류는 [에이전트 벤치마크](/blog/2026/what-is-an-agent/)에서 본 구도와 같다. 일반 에이전트를 [OSWorld](/blog/2026/osworld/)·[SWE-bench](/blog/2026/swe-bench/)로 재듯, 사이버 보안 에이전트는 Cybench·CVE-Bench로 잰다. Mythos는 이 좌표계에서 **exploitation 축의 천장을 갑자기 끌어올린** 사건이다.
 
 # 회의론 — 능력은 과장되었나
 
@@ -153,9 +136,9 @@ Claude Mythos가 사이버 보안 LLM 논의에 남긴 것은 다음과 같다.
 
 LLM 평가가 코딩·QA·planning을 거쳐 이제 **"자율적으로 실제 시스템을 공격·방어하는 능력"**으로 확장되었다. Mythos는 그 최전선의 신호탄이며, 이를 재는 벤치마크와 거버넌스가 함께 성숙해야 한다는 과제를 남겼다.
 
-> 이어서 읽기: [사이버 보안 LLM 개관](/blog/2026/cybersecurity-llm/) · [Cybench](/blog/2026/cybench/) · [CVE-Bench](/blog/2026/cve-bench/) · [AutoAdvExBench](/blog/2026/autoadvexbench/) · [CAIBench](/blog/2026/caibench/) · [CyberSecEval](/blog/2026/cyberseceval/) · [CTIBench](/blog/2026/ctibench/) · [SecBench](/blog/2026/secbench/)
->
-> 관련: [에이전트란 무엇인가](/blog/2026/what-is-an-agent/) · [SWE-bench](/blog/2026/swe-bench/) · [OSWorld](/blog/2026/osworld/)
+Mythos가 남긴 질문은 하나다. **이 능력이 실재하는가, 아니면 자체 보고의 과장인가.** 다음 편부터 그것을 재는 도구들을 본다. 3편 [Cybench](/blog/2026/cybench/)는 프로 CTF 40과제를 **인간 팀의 First Solve Time**이라는 외부 척도 위에 올려, "이 모델이 자력으로 푸는 과제는 인간 전문가 기준 몇 분짜리인가"를 좌표로 찍는다.
+
+---
 
 # 참고 문헌
 
@@ -187,3 +170,94 @@ LLM 평가가 코딩·QA·planning을 거쳐 이제 **"자율적으로 실제 �
 
 - [Large Language Models for Cyber Security (arXiv 2511.04508)](https://arxiv.org/abs/2511.04508)
 - [Generative AI in Cybersecurity: A Comprehensive Review of LLM Applications and Vulnerabilities (arXiv 2405.12750)](https://arxiv.org/abs/2405.12750)
+
+---
+
+# 사이버 보안 LLM 시리즈
+
+이 글은 사이버 보안 LLM 시리즈의 두 번째 글이다.
+
+**1부. 지형과 사건**
+
+<ol start="1">
+  <li><a href="/blog/2026/cybersecurity-llm/">사이버 보안에서의 LLM</a> — 공격·방어·평가의 지형, 28편 전체의 지도</li>
+  <li><strong>(현재 글)</strong> Claude Mythos — 자율 취약점 발견의 변곡점</li>
+</ol>
+
+**2부. 자율 공격 역량을 재는 벤치마크**
+
+<ol start="3">
+  <li><a href="/blog/2026/cybench/">Cybench (2024)</a> — 프로 CTF 40과제와 First Solve Time</li>
+  <li><a href="/blog/2026/cve-bench/">CVE-Bench (2025)</a> — 실제 critical CVE를 자율 익스플로잇</li>
+  <li><a href="/blog/2026/autoadvexbench/">AutoAdvExBench (2025)</a> — 적대적 예제 방어를 자율적으로 깨기</li>
+</ol>
+
+**3부. 종합·지식 벤치마크**
+
+<ol start="6">
+  <li><a href="/blog/2026/caibench/">CAIBench (2025)</a> — 다섯 차원 통합 메타 벤치마크, 스캐폴딩 2.6배</li>
+  <li><a href="/blog/2026/cyberseceval/">CyberSecEval 1–3 (2023–2024)</a> — dual-use를 정면으로 다룬 Purple Llama</li>
+  <li><a href="/blog/2026/ctibench/">CTIBench (2024)</a> — 위협 인텔리전스 다섯 과제</li>
+  <li><a href="/blog/2026/secbench/">SecBench (2024)</a> — 4.7만 문항 지식·추론, KR−LR 격차</li>
+</ol>
+
+**4부. 지식 벤치마크 3종**
+
+<ol start="10">
+  <li><a href="/blog/2026/cybermetric/">CyberMetric (2024)</a> — 1만 문항 RAG 생성, LLM이 사람 전문가를 이겼다</li>
+  <li><a href="/blog/2026/seceval/">SecEval (2023)</a> — 강의 교재를 시드로, 그리고 문서화의 문제</li>
+  <li><a href="/blog/2026/secure-benchmark/">SECURE (2024)</a> — ICS 특화, 모른다고 말할 수 있는가</li>
+</ol>
+
+**5부. 실행 벤치마크 3종**
+
+<ol start="13">
+  <li><a href="/blog/2026/nyu-ctf-bench/">NYU CTF Bench (2024)</a> — CSAW 7년치 200과제, 정답률 5%</li>
+  <li><a href="/blog/2026/autopenbench/">AutoPenBench (2024)</a> — 침투 테스트, 자율 21% vs 반자율 64%</li>
+  <li><a href="/blog/2026/cybergym/">CyberGym (2025)</a> — 실제 취약점 1,507개, 그리고 쏟아진 제로데이</li>
+</ol>
+
+**6부. 벤치마크를 의심한다**
+
+<ol start="16">
+  <li><a href="/blog/2026/security-benchmark-pitfalls/">벤치마크를 어떻게 속이는가</a> — 취약성·시간적 노후화·런타임 불확실성</li>
+</ol>
+
+**7부. 학습 코퍼스와 인스트럭션**
+
+<ol start="17">
+  <li><a href="/blog/2026/security-training-data-landscape/">학습 데이터 지형도</a> — 다섯 층위와 세 개의 병목</li>
+  <li><a href="/blog/2026/primus/">Primus (EMNLP 2025)</a> — 전 학습 단계를 덮은 첫 오픈소스 컬렉션</li>
+  <li><a href="/blog/2026/redsage/">RedSage (ICLR 2026)</a> — 11.8B 토큰으로 만든 보안 제너럴리스트</li>
+  <li><a href="/blog/2026/secknowledge-cyberpal/">SecKnowledge / CyberPal.AI (2024)</a> — 지식베이스를 40만 건의 인스트럭션으로</li>
+</ol>
+
+**8부. 실행 가능한 학습 환경**
+
+<ol start="21">
+  <li><a href="/blog/2026/ctf-dojo/">CTF-Dojo (2025)</a> — 검증된 궤적 486건으로 오픈웨이트 최고 성능</li>
+  <li><a href="/blog/2026/cyberforge/">CyberForge (2026)</a> — 취약점을 주입해 학습 환경을 찍어내다</li>
+</ol>
+
+**9부. 취약점 데이터 품질**
+
+<ol start="23">
+  <li><a href="/blog/2026/primevul/">PrimeVul (ICSE 2025)</a> — F1 68.26%가 3.09%가 되는 과정</li>
+  <li><a href="/blog/2026/cleanvul/">CleanVul (2025)</a> — LLM으로 tangled commit의 노이즈를 걷어내다</li>
+</ol>
+
+**10부. 시큐어 코드 학습 데이터**
+
+<ol start="25">
+  <li><a href="/blog/2026/sven/">SVEN (CCS 2023)</a> — 같은 데이터로 92.3%도 36.8%도</li>
+  <li><a href="/blog/2026/safecoder/">SafeCoder (ICML 2024)</a> — 1억 4500만 커밋에서 465개를 건져 90%로</li>
+  <li><a href="/blog/2026/secure-instruct/">Secure-Instruct (2025)</a> — 안전한 코드를 합성해서 가르치기</li>
+</ol>
+
+**11부. 데이터 윤리**
+
+<ol start="28">
+  <li><a href="/blog/2026/cai-dataset-ethics/">CAI Dataset (2026)</a> — 23만 세션과 데이터 윤리</li>
+</ol>
+
+본 시리즈는 28편으로 구성된다.

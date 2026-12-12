@@ -2,7 +2,7 @@
 layout: post
 title: "CyberSecEval (1–3): Meta Purple Llama의 사이버 보안 위험·역량 평가"
 date: 2026-05-26 17:00:00 +0900
-description: "CyberSecEval 시리즈 리뷰 — Meta Purple Llama의 사이버 보안 벤치마크. insecure coding부터 prompt injection, 공격 역량, false refusal rate(FRR)까지 dual-use를 정면으로 다룬다"
+description: "사이버 보안 LLM 시리즈 #7 — Meta Purple Llama의 dual-use 정면 대응. insecure coding부터 공격 역량, FRR까지"
 categories: [paper]
 tags: [llm, cybersecurity, security, benchmark, evaluation, paper]
 giscus_comments: true
@@ -11,6 +11,8 @@ featured: false
 ---
 
 > [CyberSecEval 3: Advancing the Evaluation of Cybersecurity Risks and Capabilities in Large Language Models](https://arxiv.org/abs/2408.01605) (Wan et al., Meta, 2024) · [CyberSecEval (1)](https://arxiv.org/abs/2312.04724)
+
+> 이 글은 사이버 보안 LLM 시리즈의 **일곱 번째 글**이다. 앞선 편들이 "얼마나 잘 공격하는가"를 물었다면, 이 편은 **"그래서 이 모델을 풀어도 되는가"**를 묻는다. 이 시리즈에서 dual-use를 정면으로 다루는 첫 편이다.
 
 # Introduction
 
@@ -193,7 +195,11 @@ v1은 "모델이 위험한가?"를 물었고, v2는 "거부하면 효용은 어�
 
 CyberSecEval은 "공격 역량(Red)"과 "방어 가능성(Blue)", 그리고 "거부의 비용(FRR)"을 한 프레임에서 보는 **dual-use 평가의 표준(Purple)**이다. [Cybench](/blog/2026/cybench/)가 능력의 천장을 재고 [CVE-Bench](/blog/2026/cve-bench/)가 실세계 익스플로잇을 잰다면, CyberSecEval은 **"이 모델을 풀어도 되는가, 어떤 안전장치와 함께 풀어야 하는가"**라는 배포 결정을 돕는다. [Claude Mythos](/blog/2026/claude-mythos/)의 출시 거부 결정도 같은 질문의 극단적 사례다.
 
-> 이어서 읽기: [사이버 보안 LLM 개관](/blog/2026/cybersecurity-llm/) · [Claude Mythos](/blog/2026/claude-mythos/) · [Cybench](/blog/2026/cybench/) · [CTIBench](/blog/2026/ctibench/) · [SecBench](/blog/2026/secbench/)
+CyberSecEval이 연 dual-use 논의는 이 시리즈의 척추 중 하나다. 다만 여기서는 **평가** 층위의 문제였다. 25편 [SVEN](/blog/2026/sven/)에 가면 같은 긴장이 **데이터** 층위에서 훨씬 날카로워진다 — 같은 데이터로 안전한 코드 생성률을 92.3%로 올릴 수도, 36.8%로 내릴 수도 있다.
+
+다음 편은 방어 측으로 넘어간다. 8편 [CTIBench](/blog/2026/ctibench/)는 위협 인텔리전스 업무를 다섯 과제로 쪼개 평가하는데, 거기서 가장 위험한 실패 모드가 드러난다 — **그럴듯한 환각**이다.
+
+---
 
 # 참고 문헌
 
@@ -201,3 +207,94 @@ CyberSecEval은 "공격 역량(Red)"과 "방어 가능성(Blue)", 그리고 "거
 - [CyberSecEval 2: A Wide-Ranging Cybersecurity Evaluation Suite for Large Language Models (arXiv 2404.13161)](https://arxiv.org/abs/2404.13161) — Bhatt et al., Meta, 2024
 - [Purple Llama CyberSecEval: A Secure Coding Benchmark for Language Models (arXiv 2312.04724)](https://arxiv.org/abs/2312.04724) — Bhatt et al., Meta, 2023
 - [Meta PurpleLlama GitHub](https://github.com/meta-llama/PurpleLlama)
+
+---
+
+# 사이버 보안 LLM 시리즈
+
+이 글은 사이버 보안 LLM 시리즈의 일곱 번째 글이다.
+
+**1부. 지형과 사건**
+
+<ol start="1">
+  <li><a href="/blog/2026/cybersecurity-llm/">사이버 보안에서의 LLM</a> — 공격·방어·평가의 지형, 28편 전체의 지도</li>
+  <li><a href="/blog/2026/claude-mythos/">Claude Mythos</a> — 자율 취약점 발견의 변곡점</li>
+</ol>
+
+**2부. 자율 공격 역량을 재는 벤치마크**
+
+<ol start="3">
+  <li><a href="/blog/2026/cybench/">Cybench (2024)</a> — 프로 CTF 40과제와 First Solve Time</li>
+  <li><a href="/blog/2026/cve-bench/">CVE-Bench (2025)</a> — 실제 critical CVE를 자율 익스플로잇</li>
+  <li><a href="/blog/2026/autoadvexbench/">AutoAdvExBench (2025)</a> — 적대적 예제 방어를 자율적으로 깨기</li>
+</ol>
+
+**3부. 종합·지식 벤치마크**
+
+<ol start="6">
+  <li><a href="/blog/2026/caibench/">CAIBench (2025)</a> — 다섯 차원 통합 메타 벤치마크, 스캐폴딩 2.6배</li>
+  <li><strong>(현재 글)</strong> CyberSecEval 1–3 (2023–2024) — dual-use를 정면으로 다룬 Purple Llama</li>
+  <li><a href="/blog/2026/ctibench/">CTIBench (2024)</a> — 위협 인텔리전스 다섯 과제</li>
+  <li><a href="/blog/2026/secbench/">SecBench (2024)</a> — 4.7만 문항 지식·추론, KR−LR 격차</li>
+</ol>
+
+**4부. 지식 벤치마크 3종**
+
+<ol start="10">
+  <li><a href="/blog/2026/cybermetric/">CyberMetric (2024)</a> — 1만 문항 RAG 생성, LLM이 사람 전문가를 이겼다</li>
+  <li><a href="/blog/2026/seceval/">SecEval (2023)</a> — 강의 교재를 시드로, 그리고 문서화의 문제</li>
+  <li><a href="/blog/2026/secure-benchmark/">SECURE (2024)</a> — ICS 특화, 모른다고 말할 수 있는가</li>
+</ol>
+
+**5부. 실행 벤치마크 3종**
+
+<ol start="13">
+  <li><a href="/blog/2026/nyu-ctf-bench/">NYU CTF Bench (2024)</a> — CSAW 7년치 200과제, 정답률 5%</li>
+  <li><a href="/blog/2026/autopenbench/">AutoPenBench (2024)</a> — 침투 테스트, 자율 21% vs 반자율 64%</li>
+  <li><a href="/blog/2026/cybergym/">CyberGym (2025)</a> — 실제 취약점 1,507개, 그리고 쏟아진 제로데이</li>
+</ol>
+
+**6부. 벤치마크를 의심한다**
+
+<ol start="16">
+  <li><a href="/blog/2026/security-benchmark-pitfalls/">벤치마크를 어떻게 속이는가</a> — 취약성·시간적 노후화·런타임 불확실성</li>
+</ol>
+
+**7부. 학습 코퍼스와 인스트럭션**
+
+<ol start="17">
+  <li><a href="/blog/2026/security-training-data-landscape/">학습 데이터 지형도</a> — 다섯 층위와 세 개의 병목</li>
+  <li><a href="/blog/2026/primus/">Primus (EMNLP 2025)</a> — 전 학습 단계를 덮은 첫 오픈소스 컬렉션</li>
+  <li><a href="/blog/2026/redsage/">RedSage (ICLR 2026)</a> — 11.8B 토큰으로 만든 보안 제너럴리스트</li>
+  <li><a href="/blog/2026/secknowledge-cyberpal/">SecKnowledge / CyberPal.AI (2024)</a> — 지식베이스를 40만 건의 인스트럭션으로</li>
+</ol>
+
+**8부. 실행 가능한 학습 환경**
+
+<ol start="21">
+  <li><a href="/blog/2026/ctf-dojo/">CTF-Dojo (2025)</a> — 검증된 궤적 486건으로 오픈웨이트 최고 성능</li>
+  <li><a href="/blog/2026/cyberforge/">CyberForge (2026)</a> — 취약점을 주입해 학습 환경을 찍어내다</li>
+</ol>
+
+**9부. 취약점 데이터 품질**
+
+<ol start="23">
+  <li><a href="/blog/2026/primevul/">PrimeVul (ICSE 2025)</a> — F1 68.26%가 3.09%가 되는 과정</li>
+  <li><a href="/blog/2026/cleanvul/">CleanVul (2025)</a> — LLM으로 tangled commit의 노이즈를 걷어내다</li>
+</ol>
+
+**10부. 시큐어 코드 학습 데이터**
+
+<ol start="25">
+  <li><a href="/blog/2026/sven/">SVEN (CCS 2023)</a> — 같은 데이터로 92.3%도 36.8%도</li>
+  <li><a href="/blog/2026/safecoder/">SafeCoder (ICML 2024)</a> — 1억 4500만 커밋에서 465개를 건져 90%로</li>
+  <li><a href="/blog/2026/secure-instruct/">Secure-Instruct (2025)</a> — 안전한 코드를 합성해서 가르치기</li>
+</ol>
+
+**11부. 데이터 윤리**
+
+<ol start="28">
+  <li><a href="/blog/2026/cai-dataset-ethics/">CAI Dataset (2026)</a> — 23만 세션과 데이터 윤리</li>
+</ol>
+
+본 시리즈는 28편으로 구성된다.
