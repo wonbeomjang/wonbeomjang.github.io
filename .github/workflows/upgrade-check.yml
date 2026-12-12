@@ -44,7 +44,7 @@ jobs:
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3.5"
+          ruby-version: "3.3"
           bundler-cache: true
 
       # --no-fail: 이 사이트는 PageSpeed 최적화를 위해 head.liquid / scripts.liquid를
